@@ -1,0 +1,41 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "house",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8431",
+        "--directory",
+        "app"
+      ],
+      "port": 8431
+    },
+    {
+      "name": "concepts",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8432",
+        "--directory",
+        "concepts"
+      ],
+      "port": 8432
+    },
+    {
+      "name": "interiors",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8433",
+        "--directory",
+        "interiors/page"
+      ],
+      "port": 8433
+    }
+  ]
+}

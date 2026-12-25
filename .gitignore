@@ -1,0 +1,8 @@
+# render data: 3.7 GB, rebuilt by interiors/render.sh
+interiors/sc/
+interiors/fin/
+interiors/out/
+interiors/old/
+interiors/pt
+__pycache__/
+.DS_Store

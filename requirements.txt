@@ -1,0 +1,4 @@
+numpy
+pillow
+# only for tools/read-drawings
+pymupdf

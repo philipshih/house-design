@@ -1,0 +1,23 @@
+const R = require('./rooms.js'), { K, build, garden, furnish, SKIP, SLOTS, DRAPES, EVE, MOR } = R; const S = new K.Scene(), mode = process.argv[2] || 'main';
+build(S, { skipBase: SKIP, slots: SLOTS, drapes: DRAPES, doors: { D1: mode === 'entry' ? 88 : 0, D6: [0, 0], D5: [0, 0], D4: 0, D7: 0, D8: 0, D13: 0 } }); garden(S); furnish(S, {});
+const c = (n, o) => S.cam(n, o);
+c('entry', { eye: [541, 588, 54], at: [546, 330, 54], mm: 28, light: EVE });
+c('entry2', { eye: [556, 332, 54], at: [545, 580, 54], mm: 26, sy: .05, wb: .3, light: EVE });
+c('dining2', { eye: [752, 440, 52], at: [660, 370, 52], mm: 24, wb: .3, light: MOR });
+c('kitchen', { eye: [526, 312, 54], at: [694, 150, 54], mm: 28, ev: -.15, light: EVE });
+c('kitchen2', { eye: [652, 312, 54], at: [716, 100, 54], sy: .085, mm: 28, light: EVE });
+c('family', { eye: [474, 268, 52], at: [640, 175, 52], mm: 24, sy: -.04, light: EVE });
+c('family2', { eye: [604, 292, 52], at: [470, 180, 52], mm: 26, light: EVE });
+c('living', { eye: [598, 478, 52], at: [730, 606, 52], mm: 24, light: MOR });
+c('living2', { eye: [750, 459, 52], at: [640, 617, 52], mm: 26, sy: .055, light: MOR });
+c('dining', { eye: [652, 486, 52], at: [712, 370, 52], mm: 26, wb: .12, light: MOR });
+c('bedroom', { eye: [252, 314, 52], at: [392, 170, 52], mm: 24, light: EVE });
+c('bedroom2', { eye: [302, 318, 52], at: [250, 150, 52], mm: 26, sx: -.012, wb: .3, light: EVE });
+c('bath', { eye: [188, 227, 54], at: [129, 143, 54], mm: 24, wb: .12, light: EVE });
+c('bath2', { eye: [121, 117, 48], at: [119, 10, 48], mm: 25, wb: .75, light: EVE });
+c('closet', { eye: [214, 250, 54], at: [112, 299, 54], mm: 24, ev: -.85, wb: -.75, light: EVE });
+c('closet2', { eye: [103, 248, 54], at: [196, 304, 54], mm: 24, sy: .035, ev: -.5, wb: -.6, light: EVE });
+c('office', { eye: [482, 454, 52], at: [396, 545, 52], mm: 24, sx: .007, pull: .3, light: MOR });
+c('office2', { eye: [380, 575, 52], at: [470, 470, 52], mm: 26, wb: .2, ev: .15, light: MOR });
+if (process.argv[3]) { c('t1', { eye: [316, 285, 40], at: [365, 246, 22], pitch: 1, mm: 35, light: EVE }); c('t2', { eye: [330, 150, 44], at: [372, 196, 22], pitch: 1, mm: 30, light: EVE }); }
+console.log(mode, S.write('sc/' + (process.argv[3] || mode)), 'triangles', S.lights.length, 'lights', S.mats.length, 'materials');

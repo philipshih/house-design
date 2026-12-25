@@ -1,0 +1,7 @@
+/* Audits the measured model: closed walls, printed room sizes, dimension residuals and wall lines against the sheets */
+global.window=global; const H=require(require('path').join(__dirname,'..')+'/app/model.js'); require(require('path').join(__dirname,'..')+'/app/source.js');
+for(const s of ['existing','remodel']){const M=H.build(H.defaults(),s);console.log('==',s,M.walls.length,'walls',M.openings.length,'openings',M.rooms.length,'rooms');H.audit(M).forEach(a=>console.log(a.ok?' ok ':'FAIL',a.n,'|',a.d));
+const A=H.areas(M);console.log(Object.fromEntries(Object.entries(A).map(([k,v])=>[k,+v.toFixed(1)])),'roof',H.roofArea(M).toFixed(0));
+M.rooms.filter(r=>r.pr).forEach(r=>{const a=H.fmt(r.w),b=H.fmt(r.d);if(a!==r.pr[0]||b!==r.pr[1])console.log('  size',r.id,a,b,'printed',r.pr.join(' x '),(r.w-H.ftin(r.pr[0])).toFixed(1),(r.d-H.ftin(r.pr[1])).toFixed(1))});
+let mx=0;M.dims.forEach(d=>{const e=d.m-d.v;mx=Math.max(mx,Math.abs(e));if(Math.abs(e)>.6)console.log('  dim',d.txt,d.m.toFixed(1),'residual',e.toFixed(2))});console.log('  max dim residual',mx.toFixed(2),'n',M.dims.length);
+const c=H.compare(M,SOURCE[s]);console.log('  seams',c.seams,'dashed',c.dashed);console.log('  sheet',c.n,'runs',(c.total/12).toFixed(0)+'ft','missing',c.missing.map(q=>q.map(v=>typeof v=='number'?+v.toFixed(1):v).join(' ')),'extra',c.extra.map(q=>q.map(v=>typeof v=='number'?+v.toFixed(1):v).join(' ')));}

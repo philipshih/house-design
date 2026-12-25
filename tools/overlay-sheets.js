@@ -1,0 +1,5 @@
+/* Draws the model over the permit sheets and the sketch. Run: node tools/overlay-sheets.js <output folder> */
+global.window=global;const H=require(require('path').join(__dirname,'..')+'/app/model.js'),P=require(require('path').join(__dirname,'..')+'/app/plan.js'),fs=require('fs'),D=require('path').join(__dirname,'..')+'/app/';
+const U={existing:['sheet-existing.png',-90,-95,940,1060.5],remodel:['sheet-remodel.png',-90,-95,940,1060.5],sketch:['sketch.png',-42.56,-112.99,855.16,1045.68]};
+for(const n in U){const M=H.build(H.defaults(),n==='sketch'?'existing':n),u=U[n];const b=fs.readFileSync(D+u[0]).toString('base64');
+fs.writeFileSync(`${process.argv[2]}/ov-${n}.svg`,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-90 -95 940 1060" width="1500"><rect x="-90" y="-95" width="940" height="1060" fill="#fff"/><image href="data:image/png;base64,${b}" x="${u[1]}" y="${u[2]}" width="${u[3]}" height="${u[4]}" preserveAspectRatio="none"/>${P.plan(P.str,M,{dims:0,labels:0,fixt:0,site:0,doors:0,floorA:0,wallA:.5,c:{wall:'#e0231c',paper:'none',ink:'#e0231c'}}).join('')}</svg>`)}

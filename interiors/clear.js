@@ -1,0 +1,5 @@
+/* footprints of every placed piece and the gaps between them, in inches */
+const F = require('./furn.js'), fs = require('fs'); const src = fs.readFileSync('rooms.js', 'utf8'); const PI = Math.PI, out = [];
+const S = { add() {}, lamp() {} };
+for (const m of src.matchAll(/put\((F\.\w+\((?:[^()]|\([^()]*\))*\)), ([\d.]+), ([\d.]+)(?:, ([^)]*))?\)/g)) { let L; try { L = eval(m[1]); } catch (e) { continue; } const q = m[4] ? eval(m[4]) : 0, a = q * PI / 2; let b = [1e9, 1e9, -1e9, -1e9]; const h = [1e9, -1e9]; L.forEach(([g]) => { for (let i = 0; i < g.p.length; i += 3) { const x = g.p[i], y = g.p[i + 1]; const c = Math.cos(a), s = Math.sin(a), X = x * c - y * s, Y = x * s + y * c; out.d = 1; b = [Math.min(b[0], X), Math.min(b[1], Y), Math.max(b[2], X), Math.max(b[3], Y)]; h[1] = Math.max(h[1], g.p[i + 2]); } }); out.push([m[1].slice(2, 34), +m[2], +m[3], m[4] || 0, b.map(v => +v.toFixed(1)), +h[1].toFixed(1)]); }
+out.forEach(o => console.log(o[0].padEnd(34), o[1], o[2], 'turn', o[3], 'size', (o[4][2] - o[4][0]).toFixed(1), 'x', (o[4][3] - o[4][1]).toFixed(1), 'high', o[5]));
